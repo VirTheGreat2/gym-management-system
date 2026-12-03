@@ -6,7 +6,7 @@ import { Dumbbell, Users, Lock, ChevronRight, Sparkles, KeyRound, ShieldAlert, S
 import { loginAdmin } from '@/app/actions/auth';
 import { getGymSettings } from '@/app/actions/settings';
 import GeometricBackground, { GlowTarget } from '@/components/GeometricBackground';
-import { DEFAULT_GYM_NAME, DEFAULT_LOGO_URL } from '@/lib/config';
+import { DEFAULT_GYM_NAME, DEFAULT_LOGO_URL, getSafeLogoUrl } from '@/lib/config';
 
 export default function LandingGateway() {
   const router = useRouter();
@@ -34,7 +34,7 @@ export default function LandingGateway() {
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed.logo_url) {
-            return parsed.logo_url;
+            return getSafeLogoUrl(parsed.logo_url);
           }
         }
       } catch (e) {}
@@ -54,7 +54,7 @@ export default function LandingGateway() {
           else setGymName(DEFAULT_GYM_NAME);
 
           if (parsed.logo_url) {
-            setLogoUrl(parsed.logo_url);
+            setLogoUrl(getSafeLogoUrl(parsed.logo_url));
           } else {
             setLogoUrl(DEFAULT_LOGO_URL);
           }
@@ -75,7 +75,7 @@ export default function LandingGateway() {
           else setGymName(DEFAULT_GYM_NAME);
 
           if (data.logo_url) {
-            setLogoUrl(data.logo_url);
+            setLogoUrl(getSafeLogoUrl(data.logo_url));
           } else {
             setLogoUrl(DEFAULT_LOGO_URL);
           }
@@ -90,7 +90,7 @@ export default function LandingGateway() {
         else if (e.detail.name) setGymName(DEFAULT_GYM_NAME);
 
         if (e.detail.logo_url) {
-          setLogoUrl(e.detail.logo_url);
+          setLogoUrl(getSafeLogoUrl(e.detail.logo_url));
         } else if (e.detail.logo_url !== undefined) {
           setLogoUrl(DEFAULT_LOGO_URL);
         }
