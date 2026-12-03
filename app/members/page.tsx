@@ -1306,7 +1306,7 @@ export default function MembersPage() {
                   inputMode="text"
                   autoComplete="current-password"
                   enterKeyHint="done"
-                  placeholder="Enter admin password (e.g. admin123)"
+                  placeholder="Enter admin password"
                   value={deletePassword}
                   onChange={(e) => {
                     setDeletePassword(e.target.value);

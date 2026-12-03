@@ -119,7 +119,7 @@ export default function LandingGateway() {
   if (!isMounted) return null;
 
   return (
-    <div className="relative w-full min-h-screen flex items-center justify-center py-6 px-3 sm:px-6 overflow-hidden select-none" suppressHydrationWarning>
+    <div className="fixed inset-0 w-full h-[100dvh] flex items-center justify-center p-3 sm:p-6 overflow-hidden select-none" suppressHydrationWarning>
       {/* Minimalist Geometric Background Layer */}
       <GeometricBackground activeGlow={activeGlow} onGlowChange={setActiveGlow} />
 
@@ -228,7 +228,7 @@ export default function LandingGateway() {
                   enterKeyHint="go"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Hint: admin123"
+                  placeholder="Enter admin password"
                   className="w-full !bg-slate-50 px-3.5 py-3 !rounded-xl !border-2 !border-slate-300 !text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:!border-amber-600 font-extrabold text-base sm:text-sm placeholder:!text-slate-400 shadow-xs min-h-[44px]"
                   autoFocus
                 />
